@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>
+        <%= title %>
+    </title>
+    <%- include("partials/head.ejs") %>
+</head>
+
+<body>
+    <%- include("partials/menu.ejs") %>
+        <section>
+            <h1>
+                <%= title %>
+            </h1>
+            <span class='newTask'>
+                New Task
+                <div>
+                    <form action="/task/add" method="POST">
+                        <input type="text" name="textNewTask" required> <input type="submit" value="Add Task">
+                    </form>
+                </div>
+            </span>
+            <span></span>
+            <ul id="tasks">
+            <span class='listHeader'>Tasks</span>
+            <form action="/task/delete" method="POST">
+            <% data.forEach((item)=> { %>
+                <li>
+                    <input name="<%= item.id %>" type="checkbox" <%= item.isCompleted %> onChange="this.form.submit()"><span><%= item.description %></span>
+                </li>
+                <% }); %>
+            </ul>
+            </form>
+        </section>
+</body>
+
+</html>
